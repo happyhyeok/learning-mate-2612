@@ -39,6 +39,14 @@ window.API = (() => {
     }
     if(write)save(db);return result;
   }
+  // A periodic job never overlaps itself and resumes as soon as the page is visible.
+  function poll(fn, interval, options={}) {
+    let busy=false, stopped=false, pending=false;
+    const stop=()=>{stopped=true;clearInterval(timer);document.removeEventListener('visibilitychange',visible)};
+    const run=async()=>{if(stopped)return;if(options.alive&&!options.alive()){stop();return}if(document.hidden||busy)return;busy=true;try{await fn()}catch(e){console.warn(e)}finally{busy=false;if(pending&&!stopped&&!document.hidden){pending=false;run()}}};
+    const visible=()=>{if(!document.hidden){if(busy)pending=true;else run()}};
+    const timer=setInterval(run,interval);document.addEventListener('visibilitychange',visible);if(options.immediate)run();return {run,stop};
+  }
   const get=(action,data)=>call(action,data,false), post=(action,data)=>call(action,data,true);
-  return {practice,call,getResponses:key=>get('getResponses',{key}),saveResponse:data=>post('saveResponse',data),getWorks:()=>get('getWorks'),saveWork:data=>post('saveWork',data),getComments:workId=>get('getComments',{workId}),addComment:data=>post('addComment',data),getVotes:()=>get('getVotes'),vote:data=>post('vote',data),getState:()=>get('getState'),heartbeat:data=>post('heartbeat',data),adminData:data=>post('adminData',data),setLock:data=>post('setLock',data),setSetting:data=>post('setSetting',data),setAward:data=>post('setAward',data),hide:data=>post('hide',data),reset:data=>post('reset',data),authenticate:data=>post('authenticate',data)};
+  return {practice,call,poll,getResponses:key=>get('getResponses',{key}),saveResponse:data=>post('saveResponse',data),getWorks:()=>get('getWorks'),saveWork:data=>post('saveWork',data),getComments:workId=>get('getComments',{workId}),addComment:data=>post('addComment',data),getVotes:()=>get('getVotes'),vote:data=>post('vote',data),getState:()=>get('getState'),heartbeat:data=>post('heartbeat',data),adminData:data=>post('adminData',data),setLock:data=>post('setLock',data),setSetting:data=>post('setSetting',data),setAward:data=>post('setAward',data),hide:data=>post('hide',data),reset:data=>post('reset',data),authenticate:data=>post('authenticate',data)};
 })();
