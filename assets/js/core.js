@@ -1,4 +1,5 @@
-﻿window.App = (() => {
+﻿(()=>{try{const id=(typeof CLASS_ID!=='undefined'&&CLASS_ID)||'';if(id&&localStorage.getItem('learningMate.classId')!==id){Object.keys(localStorage).filter(k=>k.startsWith('learningMate.')&&k!=='learningMate.backend.v1').forEach(k=>localStorage.removeItem(k));localStorage.setItem('learningMate.classId',id)}}catch(e){}})();
+window.App = (() => {
   const $=s=>document.querySelector(s), storage='learningMate.student.v1';
   let state; try{state=JSON.parse(localStorage.getItem(storage))||{};}catch{state={};}
   state.badges ||= []; state.answers ||= {}; state.period ||= 0; state.slide ||= 0; state.comics ||= {};
