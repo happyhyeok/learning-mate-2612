@@ -5,5 +5,3 @@ const DEFAULT_LINKS = {
   padlet: 'https://padlet.com/gnswteacher/1-ai-s02605zf5luhh4tokh9z',
   loginSheet: 'https://docs.google.com/spreadsheets/d/1x8sB2fTgOJyNfmsqm5-m_YuZLeo0yfzGGgPaLJXtrx0/edit?usp=sharing'
 };
-// 학생 계정 도메인: 구글 사이트 게시 주소(https://sites.google.com/<도메인>/<주소>)를 만들 때 쓴다.
-const SITES_DOMAIN = 'ifdot.co.kr';
