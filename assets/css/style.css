@@ -77,3 +77,5 @@ body:has(#viewport),#viewport{background:#fff}.slide{background:transparent!impo
 .padlet-diagram{position:relative;height:110px;border:2px solid var(--border);border-radius:12px;background:#f2f5fa}.padlet-plus{position:absolute;right:12px;bottom:10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:white;font-size:30px}.padlet-post{margin-top:12px;padding:12px;border:2px solid var(--border);border-radius:12px;max-width:300px}.padlet-title{border:1px solid var(--border);border-radius:6px;padding:8px;color:#666}.padlet-clip{display:inline-block;padding:8px;font-size:24px}.padlet-example{overflow-wrap:anywhere;font-weight:bold;margin:8px 0}
 
 .cover-reset{margin-top:18px;font-size:14px;color:#5B6577;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+.p3-interview-example{margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
